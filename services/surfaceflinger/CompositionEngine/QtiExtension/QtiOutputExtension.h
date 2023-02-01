@@ -3,23 +3,19 @@
  */
 #pragma once
 
-#include "../include/compositionengine/impl/Output.h"
+#include "QtiOutputExtensionIntf.h"
 
 namespace android {
 
-namespace compositionengine::impl {
-class Output;
-}
-
 namespace compositionengineextension {
 
-class QtiOutputExtension {
+class QtiOutputExtension : public QtiOutputExtensionIntf {
 public:
     QtiOutputExtension(compositionengine::impl::Output* output);
     ~QtiOutputExtension() = default;
 
-    bool qtiHasSecureContent();
-    bool qtiHasSecureDisplay();
+    bool qtiHasSecureContent() override;
+    bool qtiHasSecureDisplay() override;
 
 private:
     compositionengine::impl::Output* mQtiOutput = nullptr;
